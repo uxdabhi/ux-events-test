@@ -12,6 +12,18 @@
 // 6. Re-deploy (Deploy > Manage deployments > pencil icon > Version: New)
 //    any time you edit this script.
 
+// Add a SECOND sheet tab named "Subscribers" with one header: email
+
+function getSubscribersSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('Subscribers');
+  if (!sheet) {
+    sheet = ss.insertSheet('Subscribers');
+    sheet.appendRow(['email']);
+  }
+  return sheet;
+}
+
 function doGet(e) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
   var rows = sheet.getDataRange().getValues();
@@ -28,8 +40,25 @@ function doGet(e) {
 }
 
 function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
   var data = JSON.parse(e.postData.contents);
+
+  if (data.type === 'subscribe') {
+    var subSheet = getSubscribersSheet();
+    var existing = subSheet.getDataRange().getValues().flat();
+    if (existing.indexOf(data.email) === -1) {
+      subSheet.appendRow([data.email]);
+      MailApp.sendEmail({
+        to: data.email,
+        subject: 'You\'re subscribed to UXness UX Events alerts',
+        body: 'Thanks for subscribing! You\'ll get an email whenever a new UX conference is added to the calendar.\n\nBrowse events: ' + (data.pageUrl || '')
+      });
+    }
+    return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // default: new event submission
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
   sheet.appendRow([
     data.title || '',
     data.dateLabel || '',
@@ -39,6 +68,16 @@ function doPost(e) {
     data.email || '',
     new Date()
   ]);
+
+  var subscribers = getSubscribersSheet().getDataRange().getValues().slice(1).map(function (r) { return r[0]; }).filter(Boolean);
+  subscribers.forEach(function (email) {
+    MailApp.sendEmail({
+      to: email,
+      subject: 'New UX conference added: ' + (data.title || ''),
+      body: (data.title || '') + '\n' + (data.dateLabel || '') + '\n' + (data.venue || '') + '\n' + (data.link || '')
+    });
+  });
+
   return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
     .setMimeType(ContentService.MimeType.JSON);
 }
