@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<template id="__bundler_thumbnail" data-bg-color="#FAFAF8">
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="200" fill="#FAFAF8"/>
+  <rect x="40" y="50" width="120" height="14" fill="#15171B"/>
+  <rect x="40" y="80" width="120" height="8" fill="#0E7C86"/>
+  <rect x="40" y="110" width="80" height="8" fill="#54585F"/>
+  <rect x="40" y="130" width="120" height="1" fill="#DEDED6"/>
+  <rect x="40" y="150" width="80" height="8" fill="#54585F"/>
+</svg>
+</template>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;-webkit-font-smoothing:antialiased;}
+  a{text-decoration:none;color:#0E7C86;}
+  a:hover{color:#15171B;}
+  input::placeholder{color:#9A9D98;}
+  input:focus{outline:none;border-color:#0E7C86 !important;}
+</style>
+</helmet>
+
+<div style="background:#FAFAF8;color:#15171B;font-family:'IBM Plex Sans',sans-serif;line-height:1.55;min-height:100vh;">
+
+  <header style="position:sticky;top:0;z-index:50;background:rgba(250,250,248,0.92);backdrop-filter:blur(6px);border-bottom:1px solid #DEDED6;">
+    <nav style="max-width:1080px;margin:0 auto;padding:18px 32px;display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-family:'Newsreader',serif;font-size:19px;font-weight:500;">UXness UX events</div>
+      <button type="button" onClick="{{ openForm }}" style="background:#15171B;color:#FAFAF8;font-size:13.5px;font-family:'IBM Plex Mono',monospace;padding:9px 16px;border:1px solid #15171B;letter-spacing:0.01em;cursor:pointer;white-space:nowrap;flex-shrink:0;">Submit an event</button>
+    </nav>
+  </header>
+
+  <section style="padding:64px 0 40px;">
+    <div style="max-width:1080px;margin:0 auto;padding:0 32px;">
+      <div style="font-size:13px;color:#0E7C86;font-family:'IBM Plex Mono',monospace;">UX RESEARCH &amp; DESIGN</div>
+      <h1 style="font-family:'Newsreader',serif;font-weight:500;font-size:40px;line-height:1.2;max-width:720px;letter-spacing:-0.01em;margin:10px 0 0;">Upcoming UX conferences</h1>
+      <p style="max-width:620px;font-size:16px;color:#54585F;margin-top:16px;">A running calendar of UX research and design conferences, kept current by the community. Know one that's missing? Submit it below and it'll show up right away.</p>
+    </div>
+  </section>
+
+  <section style="padding:0 0 80px;">
+    <div style="max-width:1080px;margin:0 auto;padding:0 32px;">
+
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:32px;padding-bottom:28px;border-bottom:1px solid #DEDED6;">
+        <input placeholder="Search by name or venue" value="{{ search }}" onChange="{{ onSearchChange }}" style="flex:1;min-width:220px;background:#FAFAF8;border:1px solid #DEDED6;padding:10px 14px;font-size:14.5px;font-family:'IBM Plex Sans',sans-serif;color:#15171B;" />
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <select value="{{ monthFilter }}" onChange="{{ onMonthFilterChange }}" style="background:#FAFAF8;border:1px solid #DEDED6;padding:10px 12px;font-size:13.5px;font-family:'IBM Plex Mono',monospace;color:#15171B;">
+            <option value="">All months</option>
+            <sc-for list="{{ monthOptions }}" as="mo" hint-placeholder-count="4">
+              <option value="{{ mo.value }}">{{ mo.label }}</option>
+            </sc-for>
+          </select>
+          <select value="{{ yearFilter }}" onChange="{{ onYearFilterChange }}" style="background:#FAFAF8;border:1px solid #DEDED6;padding:10px 12px;font-size:13.5px;font-family:'IBM Plex Mono',monospace;color:#15171B;">
+            <option value="">All years</option>
+            <sc-for list="{{ yearOptions }}" as="yo" hint-placeholder-count="2">
+              <option value="{{ yo }}">{{ yo }}</option>
+            </sc-for>
+          </select>
+        </div>
+      </div>
+
+      <sc-if value="{{ hasEvents }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;">
+          <sc-for list="{{ pageEvents }}" as="ev" hint-placeholder-count="6">
+            <div style="display:grid;grid-template-columns:130px 1.6fr 1.2fr auto;gap:24px;align-items:baseline;padding:20px 0;border-top:1px solid #DEDED6;">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#0E7C86;">{{ ev.dateLabel }}</div>
+              <div style="font-family:'Newsreader',serif;font-size:18px;font-weight:500;">{{ ev.title }}</div>
+              <div style="font-size:14px;color:#54585F;">{{ ev.venue }}</div>
+              <a href="{{ ev.link }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#0E7C86;white-space:nowrap;">Explore →</a>
+            </div>
+          </sc-for>
+          <div style="border-top:1px solid #DEDED6;"></div>
+        </div>
+
+        <sc-if value="{{ hasPagination }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:28px;">
+            <button type="button" style="{{ prevBtnStyle }}" onClick="{{ onPrevPage }}" disabled="{{ isFirstPage }}">←</button>
+            <sc-for list="{{ pageNumbers }}" as="pn" hint-placeholder-count="3">
+              <button type="button" style="{{ pn.style }}" onClick="{{ pn.onClick }}">{{ pn.label }}</button>
+            </sc-for>
+            <button type="button" style="{{ nextBtnStyle }}" onClick="{{ onNextPage }}" disabled="{{ isLastPage }}">→</button>
+          </div>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+        <p style="color:#54585F;padding:48px 0;">No events match your search.</p>
+      </sc-if>
+    </div>
+  </section>
+
+  <sc-if value="{{ showForm }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:80;background:rgba(21,23,27,0.55);display:flex;align-items:center;justify-content:center;padding:24px;">
+      <div role="dialog" aria-modal="true" aria-labelledby="submit-title" style="background:#FAFAF8;border:1px solid #DEDED6;max-width:440px;width:100%;padding:32px;">
+        <div id="submit-title" style="font-family:'Newsreader',serif;font-size:22px;font-weight:500;margin-bottom:20px;">Submit a UX conference</div>
+        <div style="display:grid;gap:16px;">
+          <sc-if value="{{ formError }}" hint-placeholder-val="{{ false }}">
+            <div style="color:#C16048;font-size:13px;">{{ formError }}</div>
+          </sc-if>
+          <div><label for="f-title" style="font-size:12.5px;text-transform:uppercase;letter-spacing:0.04em;color:#54585F;display:block;margin-bottom:6px;">Event title</label>
+            <input id="f-title" placeholder="e.g. UX London 2028" value="{{ form.title }}" onChange="{{ onFieldChange }}" data-field="title" style="width:100%;background:#FAFAF8;border:1px solid #DEDED6;padding:10px 12px;font-size:14.5px;font-family:'IBM Plex Sans',sans-serif;color:#15171B;" /></div>
+          <div><label for="f-dates" style="font-size:12.5px;text-transform:uppercase;letter-spacing:0.04em;color:#54585F;display:block;margin-bottom:6px;">Dates</label>
+            <input id="f-dates" placeholder="e.g. 12-14 May 2028" value="{{ form.dateLabel }}" onChange="{{ onFieldChange }}" data-field="dateLabel" style="width:100%;background:#FAFAF8;border:1px solid #DEDED6;padding:10px 12px;font-size:14.5px;font-family:'IBM Plex Sans',sans-serif;color:#15171B;" /></div>
+          <div><label for="f-month" style="font-size:12.5px;text-transform:uppercase;letter-spacing:0.04em;color:#54585F;display:block;margin-bottom:6px;">Month (for grouping)</label>
+            <input type="month" id="f-month" value="{{ form.month }}" onChange="{{ onFieldChange }}" data-field="month" style="width:100%;background:#FAFAF8;border:1px solid #DEDED6;padding:10px 12px;font-size:14.5px;font-family:'IBM Plex Sans',sans-serif;color:#15171B;" /></div>
+          <div><label for="f-venue" style="font-size:12.5px;text-transform:uppercase;letter-spacing:0.04em;color:#54585F;display:block;margin-bottom:6px;">Venue or location</label>
+            <input id="f-venue" placeholder="e.g. London, UK" value="{{ form.venue }}" onChange="{{ onFieldChange }}" data-field="venue" style="width:100%;background:#FAFAF8;border:1px solid #DEDED6;padding:10px 12px;font-size:14.5px;font-family:'IBM Plex Sans',sans-serif;color:#15171B;" /></div>
+          <div><label for="f-link" style="font-size:12.5px;text-transform:uppercase;letter-spacing:0.04em;color:#54585F;display:block;margin-bottom:6px;">Event link</label>
+            <input id="f-link" placeholder="https://" value="{{ form.link }}" onChange="{{ onFieldChange }}" data-field="link" style="width:100%;background:#FAFAF8;border:1px solid #DEDED6;padding:10px 12px;font-size:14.5px;font-family:'IBM Plex Sans',sans-serif;color:#15171B;" /></div>
+          <div><label for="f-email" style="font-size:12.5px;text-transform:uppercase;letter-spacing:0.04em;color:#54585F;display:block;margin-bottom:6px;">Your email</label>
+            <input type="email" id="f-email" placeholder="you@studio.com" value="{{ form.email }}" onChange="{{ onFieldChange }}" data-field="email" style="width:100%;background:#FAFAF8;border:1px solid #DEDED6;padding:10px 12px;font-size:14.5px;font-family:'IBM Plex Sans',sans-serif;color:#15171B;" /></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:24px;">
+          <button type="button" onClick="{{ closeForm }}" style="background:transparent;color:#54585F;font-size:13.5px;font-family:'IBM Plex Mono',monospace;padding:9px 16px;border:1px solid #DEDED6;cursor:pointer;">Cancel</button>
+          <button type="button" onClick="{{ submitForm }}" style="background:#15171B;color:#FAFAF8;font-size:13.5px;font-family:'IBM Plex Mono',monospace;padding:9px 16px;border:1px solid #15171B;cursor:pointer;">{{ submitLabel }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showSuccess }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:90;background:rgba(21,23,27,0.55);display:flex;align-items:center;justify-content:center;padding:24px;">
+      <div role="alertdialog" aria-modal="true" style="background:#FAFAF8;border:1px solid #DEDED6;max-width:360px;width:100%;padding:36px;text-align:center;">
+        <div style="color:#0E7C86;margin:0 auto 14px;width:30px;">
+          <svg width="30" height="30" viewBox="0 0 256 256" fill="currentColor"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+        </div>
+        <div style="font-family:'Newsreader',serif;font-size:20px;font-weight:500;margin-bottom:8px;">Event added</div>
+        <div style="font-size:14.5px;color:#54585F;margin-bottom:24px;">Thanks — it's now live in the list.</div>
+        <button type="button" onClick="{{ closeSuccess }}" style="background:#15171B;color:#FAFAF8;font-size:13.5px;font-family:'IBM Plex Mono',monospace;padding:9px 18px;border:1px solid #15171B;cursor:pointer;">Back to events</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <footer style="background:#152238;color:#B9C3D4;padding:36px 0;">
+    <div style="max-width:1080px;margin:0 auto;padding:0 32px;font-size:12.5px;color:rgba(185,195,212,0.6);">A community-maintained calendar for UX researchers and designers.</div>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const SEED_EVENTS = [
+  { title: 'ACM IUI 2027', dateLabel: '8-11 Feb 2027', month: '2027-02', venue: 'Helsinki Congress Paasitorni, Helsinki, Finland', link: 'https://iui.acm.org/2027/' },
+  { title: 'prompt:UX Berlin 2027', dateLabel: '24-25 Feb 2027', month: '2027-02', venue: 'Hotel AMANO Eastside, Berlin, Germany', link: 'https://www.promptux.ai/' },
+  { title: 'ConveyUX 2027', dateLabel: 'February 2027 (exact dates TBA)', month: '2027-02', venue: 'Seattle, US, and virtual', link: 'https://conveyux.com/' },
+  { title: 'ACM CHI 2027', dateLabel: '10-14 May 2027', month: '2027-05', venue: 'David L. Lawrence Convention Center, Pittsburgh, PA, USA', link: 'https://chi2027.acm.org/' },
+  { title: 'UX London 2027', dateLabel: 'Early June 2027 (exact dates TBA)', month: '2027-06', venue: 'London, UK', link: 'https://uxlondon.com/' },
+  { title: 'Figma Config 2027', dateLabel: 'Late June 2027 (exact dates TBA)', month: '2027-06', venue: 'Moscone Center, San Francisco, US', link: 'https://config.figma.com/' },
+  { title: 'IDC 2027', dateLabel: '21-24 Jun 2027', month: '2027-06', venue: 'Seattle, Washington, USA', link: 'https://idc.acm.org/2027/' },
+  { title: 'HCI International 2027', dateLabel: '25-30 Jul 2027', month: '2027-07', venue: 'Estrel Hotel and Congress Center, Berlin, Germany', link: 'https://2027.hci.international/' },
+  { title: 'INTERACT 2027', dateLabel: '23-27 Aug 2027', month: '2027-08', venue: 'Tallinn, Estonia', link: 'https://interact2027.org/' },
+  { title: 'India HCI 2027', dateLabel: 'Dates TBD (typically Oct/Nov)', month: null, venue: 'India (host institution rotates)', link: 'https://www.indiahci.org/' },
+  { title: 'DDX Dubai 2025', dateLabel: '15-16 Feb 2025', month: '2025-02', venue: 'Dubai, UAE', link: 'https://www.ddxconference.com/dubai' },
+  { title: 'UX360 Research Summit 2025', dateLabel: '19-20 Feb 2025', month: '2025-02', venue: 'Virtual', link: 'https://www.virtual.ux360summit.com/' },
+  { title: 'HUCAPP 2025', dateLabel: '26-28 Feb 2025', month: '2025-02', venue: 'Porto, Portugal', link: 'https://hucapp.scitevents.org/' },
+  { title: 'ConveyUX 2025', dateLabel: '25-27 Feb 2025', month: '2025-02', venue: 'Seattle, US', link: 'https://conveyux.com/register/' },
+  { title: 'IUI ACM 2025', dateLabel: '24-27 Mar 2025', month: '2025-03', venue: 'Cagliari, Italy', link: 'https://iui.acm.org/2025/' },
+  { title: 'Leadership Ateliers Lisbon 2025', dateLabel: '23-24 Apr 2025', month: '2025-04', venue: 'Lisbon, Portugal', link: 'https://leadershipateliers.com/lisbon' },
+  { title: 'CHI 2025', dateLabel: '26 Apr - 01 May 2025', month: '2025-04', venue: 'Yokohama, Japan', link: 'https://chi2025.acm.org/' },
+  { title: 'UXPA Boston 2025', dateLabel: '09 May 2025', month: '2025-05', venue: 'Boston, MA, USA', link: 'http://www.conference.uxpaboston.org/' },
+  { title: 'UX360 Research Summit 2025 Europe', dateLabel: '14-15 May 2025', month: '2025-05', venue: 'Berlin, Germany', link: 'https://www.eu.ux360summit.com/' },
+  { title: 'Leadership Ateliers Barcelona 2025', dateLabel: '05-06 May 2025', month: '2025-05', venue: 'Barcelona, Spain', link: 'https://leadershipateliers.com/barcelona' },
+  { title: 'Leadership Ateliers Berlin 2025', dateLabel: '22-23 May 2025', month: '2025-05', venue: 'Berlin, Germany', link: 'https://leadershipateliers.com/berlin' },
+  { title: 'IDC Interaction Design & Children 2025', dateLabel: '23-25 Jun 2025', month: '2025-06', venue: 'Iceland', link: 'https://idc.acm.org/2025/' },
+  { title: 'HCI International 2025', dateLabel: '22-27 Jun 2025', month: '2025-06', venue: 'Gothenburg, Sweden', link: 'https://2025.hci.international/' },
+  { title: 'CUI 2025 ACM', dateLabel: '08-10 Jul 2025', month: '2025-07', venue: 'Waterloo, ON, Canada', link: 'https://cui.acm.org/2025/' },
+  { title: 'SmashingConf Freiburg 2025', dateLabel: '8-11 Sept 2025', month: '2025-09', venue: 'Freiburg, Germany', link: 'https://smashingconf.com/freiburg-2025' },
+  { title: 'Hatch Conference 2025', dateLabel: '10-12 Sept 2025', month: '2025-09', venue: 'Berlin, Germany + Online', link: 'https://www.hatchconference.com/' },
+  { title: 'DDX San Diego 2025', dateLabel: '15 Sept 2025', month: '2025-09', venue: 'San Diego, USA', link: 'https://www.ddxconference.com/sandiego' },
+  { title: 'SmashingConf New York 2025', dateLabel: '6-9 Oct 2025', month: '2025-10', venue: 'New York, USA', link: 'https://smashingconf.com/ny-2025' },
+  { title: 'uxcon vienna 2025', dateLabel: '6-8 Oct 2025', month: '2025-10', venue: 'Vienna, Austria', link: 'https://www.uxcon.io/#top' },
+  { title: 'World Usability Congress 2025', dateLabel: '14-16 Oct 2025', month: '2025-10', venue: 'Graz, Austria', link: 'https://worldusabilitycongress.com/' }
+];
+
+const CONFIG = {
+  SHEET_ID: '1kBPplfBzsxwCMO7FY4WG92nPpCdiLf7iF2BFVaPNDxA',
+  APPS_SCRIPT_URL: ''
+};
+
+const LOCAL_KEY = 'uxcal_submitted_events_v1';
+const EMPTY_FORM = { title: '', dateLabel: '', month: '', venue: '', link: '', email: '' };
+const PAGE_SIZE = 10;
+const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function monthLabel(m) {
+  if (!m) return 'Date to be announced';
+  const [y, mo] = m.split('-').map(Number);
+  return new Date(y, mo - 1, 1).toLocaleString('en-US', { month: 'long', year: 'numeric' });
+}
+
+function pageBtnStyle(active) {
+  return {
+    background: active ? '#15171B' : 'transparent',
+    color: active ? '#FAFAF8' : '#54585F',
+    fontSize: '13px',
+    fontFamily: "'IBM Plex Mono', monospace",
+    padding: '8px 13px',
+    border: '1px solid ' + (active ? '#15171B' : '#DEDED6'),
+    cursor: 'pointer'
+  };
+}
+
+class Component extends DCLogic {
+  state = {
+    events: SEED_EVENTS.slice(),
+    search: '',
+    monthFilter: '',
+    yearFilter: '',
+    currentPage: 1,
+    showForm: false,
+    showSuccess: false,
+    submitting: false,
+    formError: '',
+    form: { ...EMPTY_FORM }
+  };
+
+  componentDidMount() {
+    try {
+      const raw = localStorage.getItem(LOCAL_KEY);
+      if (raw) {
+        const stored = JSON.parse(raw);
+        if (Array.isArray(stored) && stored.length) {
+          this.setState(s => ({ events: this.mergeEvents(s.events, stored) }));
+        }
+      }
+    } catch (e) {}
+
+    if (CONFIG.APPS_SCRIPT_URL) {
+      fetch(CONFIG.APPS_SCRIPT_URL)
+        .then(r => r.json())
+        .then(rows => {
+          if (Array.isArray(rows) && rows.length) {
+            const mapped = rows.map(r => ({
+              title: r.title || r.Title,
+              dateLabel: r.dateLabel || r.DateLabel,
+              month: r.month || r.Month || null,
+              venue: r.venue || r.Venue,
+              link: r.link || r.Link
+            }));
+            this.setState(s => ({ events: this.mergeEvents(s.events, mapped) }));
+          }
+        })
+        .catch(() => {});
+    }
+  }
+
+  mergeEvents(existing, incoming) {
+    const seen = new Set(existing.map(e => e.title.toLowerCase()));
+    const merged = existing.slice();
+    incoming.forEach(e => {
+      if (e && e.title && !seen.has(e.title.toLowerCase())) {
+        merged.push(e);
+        seen.add(e.title.toLowerCase());
+      }
+    });
+    return merged;
+  }
+
+  openForm = () => this.setState({ showForm: true, formError: '', form: { ...EMPTY_FORM } });
+  closeForm = () => this.setState({ showForm: false });
+  closeSuccess = () => this.setState({ showSuccess: false });
+
+  onSearchChange = (e) => this.setState({ search: e.target.value });
+  onFieldChange = (e) => {
+    const field = e.target.getAttribute('data-field');
+    const val = e.target.value;
+    this.setState(s => ({ form: { ...s.form, [field]: val } }));
+  };
+
+  onMonthFilterChange = (e) => this.setState({ monthFilter: e.target.value, currentPage: 1 });
+  onYearFilterChange = (e) => this.setState({ yearFilter: e.target.value, currentPage: 1 });
+  onPrevPage = () => this.setState(s => ({ currentPage: Math.max(1, s.currentPage - 1) }));
+  onNextPage = () => this.setState(s => ({ currentPage: s.currentPage + 1 }));
+  goToPage = (n) => this.setState({ currentPage: n });
+
+  submitForm = () => {
+    const f = this.state.form;
+    if (!f.title.trim() || !f.dateLabel.trim() || !f.venue.trim() || !f.link.trim() || !f.email.trim()) {
+      this.setState({ formError: 'Please fill in all fields.' });
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) {
+      this.setState({ formError: 'Please enter a valid email address.' });
+      return;
+    }
+    const newEvent = {
+      title: f.title.trim(),
+      dateLabel: f.dateLabel.trim(),
+      month: f.month || null,
+      venue: f.venue.trim(),
+      link: f.link.trim()
+    };
+
+    this.setState({ submitting: true, formError: '' });
+
+    const finish = () => {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        const stored = raw ? JSON.parse(raw) : [];
+        stored.push(newEvent);
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(stored));
+      } catch (e) {}
+      this.setState(s => ({
+        events: this.mergeEvents(s.events, [newEvent]),
+        submitting: false,
+        showForm: false,
+        showSuccess: true
+      }));
+    };
+
+    if (CONFIG.APPS_SCRIPT_URL) {
+      fetch(CONFIG.APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...newEvent, email: f.email.trim() })
+      }).then(finish).catch(finish);
+    } else {
+      finish();
+    }
+  };
+
+  renderVals() {
+    const search = this.state.search.trim().toLowerCase();
+    const filtered = this.state.events.filter(ev => {
+      if (this.state.monthFilter && (!ev.month || ev.month.split('-')[1] !== this.state.monthFilter)) return false;
+      if (this.state.yearFilter && (!ev.month || ev.month.split('-')[0] !== this.state.yearFilter)) return false;
+      if (!search) return true;
+      return ev.title.toLowerCase().includes(search) || ev.venue.toLowerCase().includes(search);
+    });
+
+    const eventsList = filtered.slice().sort((a, b) => {
+      const ka = a.month || 'zzzz';
+      const kb = b.month || 'zzzz';
+      return ka.localeCompare(kb);
+    });
+
+    const totalPages = Math.max(1, Math.ceil(eventsList.length / PAGE_SIZE));
+    const currentPage = Math.min(this.state.currentPage, totalPages);
+    const pageEvents = eventsList.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+    const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1).map(n => ({
+      label: String(n),
+      style: pageBtnStyle(n === currentPage),
+      onClick: () => this.goToPage(n)
+    }));
+
+    const monthOptions = MONTH_NAMES.map((name, i) => ({ value: String(i + 1).padStart(2, '0'), label: name }));
+    const yearOptions = Array.from(new Set(this.state.events.filter(e => e.month).map(e => e.month.split('-')[0]))).sort();
+
+    return {
+      search: this.state.search,
+      onSearchChange: this.onSearchChange,
+      monthFilter: this.state.monthFilter,
+      yearFilter: this.state.yearFilter,
+      monthOptions,
+      yearOptions,
+      onMonthFilterChange: this.onMonthFilterChange,
+      onYearFilterChange: this.onYearFilterChange,
+      pageEvents,
+      hasEvents: eventsList.length > 0,
+      noResults: eventsList.length === 0,
+      hasPagination: totalPages > 1,
+      pageNumbers,
+      isFirstPage: currentPage === 1,
+      isLastPage: currentPage === totalPages,
+      prevBtnStyle: pageBtnStyle(false),
+      nextBtnStyle: pageBtnStyle(false),
+      onPrevPage: this.onPrevPage,
+      onNextPage: this.onNextPage,
+      openForm: this.openForm,
+      closeForm: this.closeForm,
+      showForm: this.state.showForm,
+      form: this.state.form,
+      formError: this.state.formError,
+      onFieldChange: this.onFieldChange,
+      submitForm: this.submitForm,
+      submitLabel: this.state.submitting ? 'Submitting…' : 'Submit event',
+      showSuccess: this.state.showSuccess,
+      closeSuccess: this.closeSuccess
+    };
+  }
+}
+
+</script>
+</body>
+</html>
