@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  window.supabase = window.supabase.createClient(
+    'https://ndilhttfjetaihgwxzep.supabase.co',
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5kaWxodHRmamV0YWloZ3d4emVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkwNTMzODcsImV4cCI6MjEwNDYyOTM4N30.v8jjIDUN0w9W76TeSGCy_ufVZPXai9MQkdpGDMbRfBw'
+  );
+</script>
 </head>
 <body>
 <x-dc>
@@ -426,15 +433,18 @@ class Component extends DCLogic {
       }));
     };
 
-    if (CONFIG.APPS_SCRIPT_URL) {
-      fetch(CONFIG.APPS_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ ...newEvent, email: f.email.trim(), type: 'event' })
-      }).then(finish).catch(finish);
-    } else {
-      finish();
-    }
+        window.supabase
+      .from('events')
+      .insert([{
+        title: newEvent.title,
+        date_label: newEvent.dateLabel,
+        month: newEvent.month,
+        venue: newEvent.venue,
+        link: newEvent.link,
+        submitter_email: f.email.trim()
+      }])
+      .then(finish)
+      .catch(finish);
   };
 
   renderVals() {
